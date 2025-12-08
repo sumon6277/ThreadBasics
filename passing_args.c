@@ -16,16 +16,16 @@ void* countTotal(void* args)
     return NULL;
 }
 
-void* countTotal2(void* arg)
-{
-    for(int i =1; i<= 10; i++)
-    {
-        pthread_mutex_lock(&lock);
-        counter++;  
-        pthread_mutex_unlock(&lock);  
-    }
-    return NULL;
-}
+// void* countTotal2(void* arg)
+// {
+//     for(int i =1; i<= 10; i++)
+//     {
+//         pthread_mutex_lock(&lock);
+//         counter++;  
+//         pthread_mutex_unlock(&lock);  
+//     }
+//     return NULL;
+// }
 
 // void* passValue(void* args)
 // {
@@ -41,8 +41,10 @@ int main()
     printf("Main started...\n");
     sleep(1);
 
-    pthread_create(&th[0],NULL,countTotal, NULL);
-    pthread_create(&th[1],NULL,countTotal2, NULL);
+    for(int i = 0; i<2; i++)
+    {
+        pthread_create(&th[i],NULL,countTotal, NULL);
+    }
 
     for(int i = 0; i<2; i++)
     {
