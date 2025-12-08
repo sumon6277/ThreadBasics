@@ -1,10 +1,11 @@
 #include<stdio.h>
 #include<pthread.h>
 #include<unistd.h>
+#include<stdlib.h>
 
 void* printNumber(void* arg)
 {
-    for(int i = 1; i<50; i++)
+    for(int i = 1; i<=10; i++)
     {
         printf("%d ",i);
     }
@@ -20,7 +21,7 @@ int main()
     pthread_create(&th,NULL, &printNumber, NULL);
     printf("\nThread is created...\n");
 
-    printf("\nThread is waitng to finish...\n");
+    printf("\n Thread is waitng to finish...\n");
     pthread_join(th,NULL);
     printf("\nThread has executed the task...\n");
 

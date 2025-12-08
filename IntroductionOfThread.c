@@ -12,7 +12,7 @@ int main()
 {
     pthread_t thread;
     printf("Hello... This is main function!!!\n");
-
+    
     pthread_create(&thread,NULL,&testFunc, NULL);
     pthread_join(thread, NULL);
 
